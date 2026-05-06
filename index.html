@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat Widget Demo</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Segoe UI, Arial, sans-serif;
+        background: #f4f6f5;
+        color: #17211d;
+      }
+
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 48px 20px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 36px;
+      }
+
+      p {
+        max-width: 680px;
+        margin: 0 0 24px;
+        color: #68746f;
+        line-height: 1.6;
+      }
+
+      .demo-card {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .demo-card article {
+        min-height: 110px;
+        padding: 18px;
+        border: 1px solid #d8e0dc;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .demo-card span {
+        display: block;
+        margin-bottom: 8px;
+        color: #68746f;
+        font-size: 13px;
+      }
+
+      @media (max-width: 720px) {
+        .demo-card {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      window.ChatWidgetConfig = {
+        accountUrl: "https://lk.example.ru/login",
+        gateway: {
+          mode: "mock",
+          endpoint: "https://api.example.ru/chat-widget/events",
+          publicClientKey: "public-demo-key"
+        }
+      };
+    </script>
+    <script src="widget.js"></script>
+  </body>
+</html>
